@@ -1,4 +1,5 @@
 from myIntDiv import *
+#myIntDiv(num1, num2) = int(num1 / num2)
 
 precision = int(3)
 pow10 = 10 ** precision
