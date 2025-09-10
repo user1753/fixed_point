@@ -30,3 +30,10 @@ def parseOperation(str) :
     if str != '+' and str != '-' and str != '*' and str != '/' :
         return (False, "Incorrect operation input : only 4 types of operations(+, -, *, /)")
     return (True, str)
+
+def parseHexStr(str) :
+    if len(str) < 3 or str[0] != '0' or str[1] != 'x':
+        return (False, "Incorrect hex string input : number should start with 0x")
+    if all(char in string.hexdigits for char in str[2:]) == False :
+        return (False, "Incorrect hex string input")
+    return (True, int(str, 16))
