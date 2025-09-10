@@ -15,3 +15,11 @@ def parseStrBits(str) :
     if A + B > 32 :
         return (False, "Incorrect A.B input : Too much bits")
     return (A, B)
+    
+def parseRoundType(str) :
+    if not str.isdigit() :
+        return (False, "Incorrect round type input : Non negative integer needed")
+    roundType = int(str)
+    if roundType > 3 :
+        return (False, "Incorrect round type input : Integer should be less than 4")
+    return (True, roundType)
