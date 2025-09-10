@@ -6,25 +6,28 @@ def intoTotalBits(num, totalBits) :
         return result - (1 << (totalBits))
     return result
 
-def sum(num1, num2, totalBits) :
-    return intoTotalBits(num1 + num2, totalBits)
+def sum(num1, num2) :
+    return num1 + num2
 
-def diff(num1, num2, totalBits) :
-    return intoTotalBits(num1 - num2, totalBits)
+def diff(num1, num2) :
+    return num1 - num2
 
-def prod(num1, num2, totalBits) :
-    return intoTotalBits(num1 * num2 >> totalBits, totalBits)
+def prod(num1, num2, doubBits) :
+    return myIntDiv(num1 * num2 , (1 << doubBits))
 
-def div(num1, num2, totalBits) :
+def div(num1, num2, doubBits) :
     if num2 == 0 :
         return False
-    return intoTotalBits(myIntDiv(num1 * (1 << totalBits), num2), totalBits)
+    return myIntDiv(num1 * (1 << doubBits), num2)
 
-def operation(num1, num2, operType, totalBits) :
+def operation(num1, num2, operType, doubBits, totalBits) :
+    result = int(0)
     if operType == '+' :
-        return sum(num1, num2, totalBits)
+        result = sum(num1, num2)
     if operType == '-' :
-        return diff(num1, num2, totalBits)
+        result = diff(num1, num2)
     if operType == '*' :
-        return prod(num1, num2, totalBits)
-    return div(num1, num2, totalBits)
+        result = prod(num1, num2, doubBits)
+    if operType == '/' :
+        result = div(num1, num2, doubBits)
+    return intoTotalBits(result, totalBits)
