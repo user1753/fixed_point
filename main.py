@@ -2,6 +2,7 @@ import sys
 import string
 from round import *
 from parse import *
+from operation import *
 
 def complement2ToInt(num, totalBits) :
     if num >= (1 << (totalBits - 1)) :
@@ -40,3 +41,28 @@ if len(sys.argv) == 4 :
     num = complement2ToInt(num, totalBits)
     result = round(num, roundType, doubBits)
     print(myIntDiv(result, pow10), '.', doubPart(result), sep = "")
+else :
+    isOper, operType = parseOperation(sys.argv[4])
+    if isOper == False :
+        sys.stderr.write(operType)
+        sys.exit(1)
+    
+    isHexNum1, num1 = parseHexStr(sys.argv[3])
+    isHexNum2, num2 = parseHexStr(sys.argv[5])
+    
+    if isHexNum1 == False :
+        sys.stderr.write(num1)
+        sys.exit(1)
+    if isHexNum2 == False :
+        sys.stderr.write(num2)
+        sys.exit(1)
+    
+    num1 = complement2ToInt(num1, totalBits)
+    num2 = complement2ToInt(num2, totalBits)
+    
+    if operType == '/' and num2 == 0 :
+        print("div_by_zero")
+    else :
+        result = operation(num1, num2, operType, totalBits)
+        result = round(result, roundType, doubBits)
+        print(myIntDiv(result, pow10), '.', doubPart(result), sep = "")
