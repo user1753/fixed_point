@@ -23,3 +23,10 @@ def parseRoundType(str) :
     if roundType > 3 :
         return (False, "Incorrect round type input : Integer should be less than 4")
     return (True, roundType)
+
+def parseOperation(str) :
+    if len(str) != 1:
+        return (False, "Incorrect operation input")
+    if str != '+' and str != '-' and str != '*' and str != '/' :
+        return (False, "Incorrect operation input : only 4 types of operations(+, -, *, /)")
+    return (True, str)
