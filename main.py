@@ -42,12 +42,12 @@ if len(sys.argv) == 4 :
     result = round(num, roundType, doubBits)
     print(myIntDiv(result, pow10), '.', doubPart(result), sep = "")
 else :
-    isOper, operType = parseOperation(sys.argv[4])
+    isOper, operType = parseOperation(sys.argv[3])
     if isOper == False :
         sys.stderr.write(operType)
         sys.exit(1)
     
-    isHexNum1, num1 = parseHexStr(sys.argv[3])
+    isHexNum1, num1 = parseHexStr(sys.argv[4])
     isHexNum2, num2 = parseHexStr(sys.argv[5])
     
     if isHexNum1 == False :
