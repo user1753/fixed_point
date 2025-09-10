@@ -3,6 +3,11 @@ import string
 from round import *
 from parse import *
 
+def compliment2ToInt(num, totalBits) :
+    if num >= (1 << (totalBits - 1)) :
+        return num - (1 << (totalBits))
+    return num
+    
 def doubPart(num) :
     num = abs(num) % pow10
     log10Num = 1
@@ -32,5 +37,6 @@ if len(sys.argv) == 4 :
     if isHexNumber == False :
         sys.stderr.write(num)
         sys.exit(1)
+    num = compliment2ToInt(num, totalBits)
     result = round(num, roundType, doubBits)
     print(myIntDiv(result, pow10), '.', doubPart(result), sep = "")
