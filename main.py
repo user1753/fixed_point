@@ -59,10 +59,9 @@ else :
     
     num1 = complement2ToInt(num1, totalBits)
     num2 = complement2ToInt(num2, totalBits)
-    
     if operType == '/' and num2 == 0 :
         print("div_by_zero")
     else :
-        result = operation(num1, num2, operType, totalBits)
+        result = operation(num1, num2, operType, doubBits, totalBits)
         result = round(result, roundType, doubBits)
         print(myIntDiv(result, pow10), '.', doubPart(result), sep = "")
