@@ -42,7 +42,7 @@ if len(sys.argv) == 4 :
     if isHexNumber == False :
         sys.stderr.write(num)
         sys.exit(1)
-    if isOverflowed(num) :
+    if isOverflowed(num, totalBits) :
         sys.stderr.write("Too big integer : integer should be less than 2 ^ (A + B)")
         sys.exit(1)
         
@@ -58,7 +58,7 @@ else :
     isHexNum1, num1 = parseHexStr(sys.argv[4])
     isHexNum2, num2 = parseHexStr(sys.argv[5])
     
-    if isOverflowed(num1) or isOverflowed(num2) :
+    if isOverflowed(num1, totalBits) or isOverflowed(num2, totalBits) :
         sys.stderr.write("Too big integer : integer should be less than 2 ^ (A + B)")
         sys.exit(1)
     
