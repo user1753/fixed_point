@@ -17,7 +17,11 @@ def doubPart(num) :
     extraZeroes = '0' * (precision - log10Num)
     return extraZeroes + str(num)
 
-
+def isOverflowed(num, totalBits) :
+    if num >= (1 << totalBits) :
+        return True
+    return False
+    
 if len(sys.argv) != 4 and len(sys.argv) != 6 :
     sys.stderr.write("Incorrect number of arguments")
     sys.exit(1)
@@ -38,6 +42,10 @@ if len(sys.argv) == 4 :
     if isHexNumber == False :
         sys.stderr.write(num)
         sys.exit(1)
+    if isOverflowed(num) :
+        sys.stderr.write("Too big integer : integer should be less than 2 ^ (A + B)")
+        sys.exit(1)
+        
     num = complement2ToInt(num, totalBits)
     result = round(num, roundType, doubBits)
     print(myIntDiv(result, pow10), '.', doubPart(result), sep = "")
@@ -49,6 +57,10 @@ else :
     
     isHexNum1, num1 = parseHexStr(sys.argv[4])
     isHexNum2, num2 = parseHexStr(sys.argv[5])
+    
+    if isOverflowed(num1) or isOverflowed(num2) :
+        sys.stderr.write("Too big integer : integer should be less than 2 ^ (A + B)")
+        sys.exit(1)
     
     if isHexNum1 == False :
         sys.stderr.write(num1)
