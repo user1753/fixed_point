@@ -1,10 +1,9 @@
 from myIntDiv import *
 
-def intoTotalBits(num, totalBits) :
-    result = num % (1 << (totalBits))
-    if result >= (1 << (totalBits - 1)) :
-        return result - (1 << (totalBits))
-    return result
+def intToComplement2(num, totalBits) :
+    if num < 0 :
+        num += (1 << totalBits)
+    return num % (1 << totalBits)
 
 def sum(num1, num2) :
     return num1 + num2
@@ -30,4 +29,4 @@ def operation(num1, num2, operType, doubBits, totalBits) :
         result = prod(num1, num2, doubBits)
     if operType == '/' :
         result = div(num1, num2, doubBits)
-    return intoTotalBits(result, totalBits)
+    return intToComplement2(result, totalBits)
