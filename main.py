@@ -71,9 +71,19 @@ else :
     
     num1 = complement2ToInt(num1, totalBits)
     num2 = complement2ToInt(num2, totalBits)
+
     if operType == '/' and num2 == 0 :
         print("div_by_zero")
     else :
         result = operation(num1, num2, operType, doubBits, totalBits)
+        result = complement2ToInt(result, totalBits)
         result = round(result, roundType, doubBits)
-        print(myIntDiv(result, pow10), '.', doubPart(result), sep = "")
+
+        intP = myIntDiv(result, pow10)
+        doubP = doubPart(result)
+        if intP == 0 and doubP == 0 :
+            print(str(intP) + '.' + str(doubP))
+        hiddenSign = ""
+        if intP == 0 and result < 0 :
+            hiddenSign = '-'
+        print(hiddenSign, intP, '.', doubP, sep = "")
