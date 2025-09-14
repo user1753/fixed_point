@@ -1,46 +1,47 @@
-from myIntDiv import *
-#myIntDiv(num1, num2) = int(num1 / num2)
+def myIntDiv(num1, num2) : # my version of int(num1 // num2)
+    if num2 == 0 :
+        return False
+    if num1 * num2 >= 0 :
+        return abs(num1) // abs(num2)
+    return -1 * (abs(num1) // abs(num2))
 
-precision = int(3)
-pow10 = 10 ** precision
+def roundTowardZero(num1, num2) :
+    return myIntDiv(num1, num2)
 
-def roundTowardZero(num, doubBits) :
-    return myIntDiv(num * pow10, 1 << doubBits)
-
-def roundTowardNegInfinity(num, doubBits) :
-    supposedRes = roundTowardZero(num, doubBits)
-    if num * pow10 - supposedRes * (1 << doubBits) >= 0:
+def roundTowardNegInfinity(num1, num2) :
+    supposedRes = roundTowardZero(num1, num2)
+    if num1 - supposedRes * num2 >= 0:
         return supposedRes
     return supposedRes - 1
 
-def roundTowardPosInfinity(num, doubBits) :
-    supposedRes = roundTowardZero(num, doubBits)
-    if supposedRes * (1 << doubBits) - num * pow10 >= 0 :
+def roundTowardPosInfinity(num1, num2) :
+    supposedRes = roundTowardZero(num1, num2)
+    if supposedRes * num2 - num1 >= 0 :
         return supposedRes
     return supposedRes + 1
 
-def roundTowardNearestEven(num, doubBits) :
-    supposedRes = roundTowardZero(num, doubBits)
-    digitForRound = myIntDiv(abs(num) * (10 ** (precision + 1)), 1 << doubBits) % 10
+def roundTowardNearestEven(num1, num2, mod = 2) :
+    supposedRes = roundTowardZero(num1, num2)
+    digitForRound = myIntDiv(abs(num1) * mod, num2) % mod
     
-    if digitForRound > 5 :
-        if num >= 0 :
+    if digitForRound > mod // 2 :
+        if num1 >= 0 :
             return supposedRes + 1
-        return supposedRes - 1;
-    if digitForRound < 5 :
+        return supposedRes - 1
+    if digitForRound < mod // 2 :
         return supposedRes
     
     if supposedRes % 2 == 0 :
         return supposedRes
-    if num >= 0 :
+    if num1 >= 0 :
         return supposedRes + 1
-    return supposedRes - 1;
+    return supposedRes - 1
 
-def round(num, roundType, doubBits) :
+def round(roundType, num1, num2 = 1, mod = 2) :
     if roundType == 0 :
-        return roundTowardZero(num, doubBits)
+        return roundTowardZero(num1, num2)
     if roundType == 1 :
-        return roundTowardNearestEven(num, doubBits)
+        return roundTowardNearestEven(num1, num2, mod)
     if roundType == 2 :
-        return roundTowardPosInfinity(num, doubBits)
-    return roundTowardNegInfinity(num, doubBits)
+        return roundTowardPosInfinity(num1, num2)
+    return roundTowardNegInfinity(num1, num2)
