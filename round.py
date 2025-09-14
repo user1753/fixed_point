@@ -24,18 +24,19 @@ def roundTowardNearestEven(num1, num2, mod = 2) :
     supposedRes = roundTowardZero(num1, num2)
     digitForRound = myIntDiv(abs(num1) * mod, abs(num2)) % mod
     
-    if digitForRound > mod // 2 :
+    if digitForRound == mod // 2 :
+        if (abs(num1) * mod) % abs(num2) == 0 :
+            if supposedRes % 2 == 0:
+                return supposedRes
+            if num1 >= 0 :
+                return supposedRes + 1
+            return supposedRes - 1
+
+    if digitForRound >= mod // 2 :
         if num1 >= 0 :
             return supposedRes + 1
         return supposedRes - 1
-    if digitForRound < mod // 2 :
-        return supposedRes
-    
-    if supposedRes % 2 == 0 :
-        return supposedRes
-    if num1 >= 0 :
-        return supposedRes + 1
-    return supposedRes - 1
+    return supposedRes
 
 def round(roundType, num1, num2 = 1, mod = 2) :
     if roundType == 0 :
