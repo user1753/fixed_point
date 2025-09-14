@@ -4,6 +4,9 @@ from round import *
 from parse import *
 from operation import *
 
+precision = int(3)
+pow10 = 10 ** precision
+
 def complement2ToInt(num, totalBits) :
     if num >= (1 << (totalBits - 1)) :
         return num - (1 << (totalBits))
@@ -21,7 +24,17 @@ def isOverflowed(num, totalBits) :
     if num >= (1 << totalBits) :
         return True
     return False
-    
+
+def printFrac10(num) : 
+    intP = myIntDiv(num, pow10)
+    doubP = doubPart(num)
+    if intP == 0 and doubP == 0 :
+        print(str(intP) + '.' + str(doubP))
+    hiddenSign = ""
+    if intP == 0 and result < 0 :
+        hiddenSign = '-'
+    print(hiddenSign, intP, '.', doubP, sep = "")
+
 if len(sys.argv) != 4 and len(sys.argv) != 6 :
     sys.stderr.write("Incorrect number of arguments")
     sys.exit(1)
@@ -45,10 +58,11 @@ if len(sys.argv) == 4 :
     if isOverflowed(num, totalBits) :
         sys.stderr.write("Too big integer : integer should be less than 2 ^ (A + B)")
         sys.exit(1)
-        
+      
     num = complement2ToInt(num, totalBits)
-    result = round(num, roundType, doubBits)
-    print(myIntDiv(result, pow10), '.', doubPart(result), sep = "")
+    result = round(roundType, num * pow10, (1 << doubBits), 10)
+    printFrac10(result)
+
 else :
     isOper, operType = parseOperation(sys.argv[3])
     if isOper == False :
@@ -71,19 +85,12 @@ else :
     
     num1 = complement2ToInt(num1, totalBits)
     num2 = complement2ToInt(num2, totalBits)
-
+    
     if operType == '/' and num2 == 0 :
         print("div_by_zero")
     else :
-        result = operation(num1, num2, operType, doubBits, totalBits)
+        result = operation(num1, num2, operType, doubBits, totalBits, roundType)
         result = complement2ToInt(result, totalBits)
-        result = round(result, roundType, doubBits)
+        result = round(roundType, result * pow10, 1 << doubBits, 10)
 
-        intP = myIntDiv(result, pow10)
-        doubP = doubPart(result)
-        if intP == 0 and doubP == 0 :
-            print(str(intP) + '.' + str(doubP))
-        hiddenSign = ""
-        if intP == 0 and result < 0 :
-            hiddenSign = '-'
-        print(hiddenSign, intP, '.', doubP, sep = "")
+        printFrac10(result)
