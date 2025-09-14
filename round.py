@@ -6,16 +6,10 @@ def roundTowardZero(num1, num2) :
     return -1 * (abs(num1) // abs(num2))
 
 def roundTowardNegInfinity(num1, num2) :
-    supposedRes = roundTowardZero(num1, num2)
-    if num1 - supposedRes * num2 >= 0:
-        return supposedRes
-    return supposedRes - 1
+    return num1 // num2
 
 def roundTowardPosInfinity(num1, num2) :
-    supposedRes = roundTowardZero(num1, num2)
-    if supposedRes * num2 - num1 >= 0 :
-        return supposedRes
-    return supposedRes + 1
+    return -1 * roundTowardNegInfinity(-num1, num2)
 
 def roundTowardNearestEven(num1, num2, mod = 2) :
     supposedRes = roundTowardZero(num1, num2)
