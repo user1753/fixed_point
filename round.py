@@ -22,7 +22,7 @@ def roundTowardPosInfinity(num1, num2) :
 
 def roundTowardNearestEven(num1, num2, mod = 2) :
     supposedRes = roundTowardZero(num1, num2)
-    digitForRound = myIntDiv(abs(num1) * mod, num2) % mod
+    digitForRound = myIntDiv(abs(num1) * mod, abs(num2)) % mod
     
     if digitForRound > mod // 2 :
         if num1 >= 0 :
