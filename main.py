@@ -8,6 +8,7 @@ precision = int(3)
 pow10 = 10 ** precision
 
 def complement2ToInt(num, totalBits) :
+    num %= (1 << totalBits)
     if num >= (1 << (totalBits - 1)) :
         return num - (1 << (totalBits))
     return num
@@ -19,9 +20,6 @@ def doubPart(num) :
         log10Num += 1
     extraZeroes = '0' * (precision - log10Num)
     return extraZeroes + str(num)
-
-def ifOverflowed(num, totalBits) :
-    return num % (1 << totalBits)
 
 def printFrac10(num) : 
     intP = myIntDiv(num, pow10)
@@ -53,7 +51,6 @@ if len(sys.argv) == 4 :
     if isHexNumber == False :
         sys.stderr.write(num)
         sys.exit(1)
-    num %= (1 << totalBits)
       
     num = complement2ToInt(num, totalBits)
     result = round(roundType, num * pow10, (1 << doubBits), 10)
@@ -67,10 +64,7 @@ else :
     
     isHexNum1, num1 = parseHexStr(sys.argv[4])
     isHexNum2, num2 = parseHexStr(sys.argv[5])
-    
-    num1 %= (1 << totalBits)
-    num2 %= (1 << totalBits)
-    
+        
     if isHexNum1 == False :
         sys.stderr.write(num1)
         sys.exit(1)
@@ -80,7 +74,7 @@ else :
     
     num1 = complement2ToInt(num1, totalBits)
     num2 = complement2ToInt(num2, totalBits)
-    
+
     if operType == '/' and num2 == 0 :
         print("div_by_zero")
     else :
