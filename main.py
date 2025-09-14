@@ -1,5 +1,4 @@
 import sys
-import string
 from round import *
 from parse import *
 from operation import *
@@ -22,7 +21,7 @@ def doubPart(num) :
     return extraZeroes + str(num)
 
 def printFrac10(num) : 
-    intP = myIntDiv(num, pow10)
+    intP = roundTowardZero(num, pow10)
     doubP = doubPart(num)
     if intP == 0 and doubP == 0 :
         print(str(intP) + '.' + str(doubP))
