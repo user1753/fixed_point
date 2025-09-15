@@ -21,14 +21,12 @@ def doubPart(num) :
     return extraZeroes + str(num)
 
 def printFrac10(num) : 
-    intP = roundTowardZero(num, pow10)
+    intP = roundTowardZero(abs(num), pow10)
     doubP = doubPart(num)
-    if intP == 0 and int(doubP) == 0 :
-        print(str(intP) + '.' + doubP)
-    hiddenSign = ""
-    if intP == 0 and num < 0 :
-        hiddenSign = '-'
-    print(hiddenSign, intP, '.', doubP, sep = "")
+    sign = ""
+    if num < 0 :
+        sign = "-"
+    print(sign, intP, '.', doubP, sep = "")
 
 if len(sys.argv) != 4 and len(sys.argv) != 6 :
     sys.stderr.write("Incorrect number of arguments")
