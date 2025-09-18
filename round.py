@@ -14,17 +14,16 @@ def roundTowardPosInfinity(num1, num2) :
 def roundTowardNearestEven(num1, num2, mod = 2) :
     supposedRes = roundTowardZero(num1, num2)
     digitForRound = roundTowardZero(abs(num1) * mod, abs(num2)) % mod
-    
     if digitForRound == mod // 2 :
         if (abs(num1) * mod) % abs(num2) == 0 :
             if supposedRes % 2 == 0:
                 return supposedRes
-            if num1 >= 0 :
+            if supposedRes >= 0 :
                 return supposedRes + 1
             return supposedRes - 1
 
     if digitForRound >= mod // 2 :
-        if num1 >= 0 :
+        if supposedRes >= 0 :
             return supposedRes + 1
         return supposedRes - 1
     return supposedRes
